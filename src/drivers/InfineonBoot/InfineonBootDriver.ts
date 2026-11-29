@@ -18,6 +18,10 @@ export class InfineonBootDriver extends BulkSerialDriver {
 		return findBulkInterfaceNumbers(device).includes(BOOT_INTERFACE_NUMBER) ? [BOOT_INTERFACE_NUMBER] : [];
 	}
 
+	protected get bulkReadCount(): number {
+		return 16;
+	}
+
 	protected selectPort(): BulkSerialPort {
 		return selectBulkPort(this.device, BOOT_INTERFACE_NUMBER);
 	}
